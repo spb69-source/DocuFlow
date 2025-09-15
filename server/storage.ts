@@ -45,6 +45,11 @@ export class MemStorage implements IStorage {
     const document: Document = {
       ...insertDocument,
       id,
+      content: insertDocument.content || null,
+      metadata: insertDocument.metadata || null,
+      fields: insertDocument.fields || null,
+      aiAnalysis: insertDocument.aiAnalysis || null,
+      versions: insertDocument.versions || null,
       createdAt: new Date(),
       updatedAt: new Date(),
     };

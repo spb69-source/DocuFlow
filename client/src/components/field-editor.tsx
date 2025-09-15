@@ -72,7 +72,7 @@ export function FieldEditor({ document, onUpdate }: FieldEditorProps) {
     setFormData(prev => ({
       ...prev,
       [section]: {
-        ...prev[section as keyof FieldUpdate],
+        ...(prev[section as keyof FieldUpdate] as object || {}),
         [field]: value,
       },
     }));

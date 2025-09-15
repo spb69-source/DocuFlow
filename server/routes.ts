@@ -26,7 +26,7 @@ const upload = multer({
     if (allowedTypes.includes(file.mimetype)) {
       cb(null, true);
     } else {
-      cb(new Error('Unsupported file type'), false);
+      cb(new Error('Unsupported file type') as any, false);
     }
   }
 });
@@ -186,7 +186,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const updated = await storage.updateDocument(req.params.id, {
         content: updatedContent,
-        fields: { ...document.fields, ...fieldUpdates },
+        fields: { ...(document.fields as object || {}), ...fieldUpdates },
         versions
       });
 
