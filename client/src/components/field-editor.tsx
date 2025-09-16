@@ -21,10 +21,19 @@ export function FieldEditor({ document, onUpdate }: FieldEditorProps) {
       email: "",
       phone: "",
       address: "",
+      dateOfBirth: "",
+      ssn: "",
+      documentNumber: "",
     },
     dates: {
+      issueDate: "",
+      expirationDate: "",
       startDate: "",
       endDate: "",
+    },
+    documentInfo: {
+      documentType: "",
+      issuingAuthority: "",
     },
     aiPrompt: "",
   });
@@ -62,8 +71,9 @@ export function FieldEditor({ document, onUpdate }: FieldEditorProps) {
 
   const handleReset = () => {
     setFormData({
-      personalInfo: { name: "", email: "", phone: "", address: "" },
-      dates: { startDate: "", endDate: "" },
+      personalInfo: { name: "", email: "", phone: "", address: "", dateOfBirth: "", ssn: "", documentNumber: "" },
+      dates: { issueDate: "", expirationDate: "", startDate: "", endDate: "" },
+      documentInfo: { documentType: "", issuingAuthority: "" },
       aiPrompt: "",
     });
   };
@@ -135,11 +145,73 @@ export function FieldEditor({ document, onUpdate }: FieldEditorProps) {
                 data-testid="textarea-address"
               />
             </div>
+            
+            <div>
+              <Label htmlFor="dateOfBirth" className="text-sm font-medium text-foreground">Date of Birth</Label>
+              <Input
+                id="dateOfBirth"
+                type="date"
+                value={formData.personalInfo?.dateOfBirth || ""}
+                onChange={(e) => handleInputChange("personalInfo", "dateOfBirth", e.target.value)}
+                className="mt-1"
+                data-testid="input-date-of-birth"
+              />
+            </div>
+            
+            <div>
+              <Label htmlFor="ssn" className="text-sm font-medium text-foreground">SSN / ID Number</Label>
+              <Input
+                id="ssn"
+                type="text"
+                value={formData.personalInfo?.ssn || ""}
+                onChange={(e) => handleInputChange("personalInfo", "ssn", e.target.value)}
+                className="mt-1"
+                placeholder="XXX-XX-XXXX"
+                data-testid="input-ssn"
+              />
+            </div>
+            
+            <div>
+              <Label htmlFor="documentNumber" className="text-sm font-medium text-foreground">Document Number</Label>
+              <Input
+                id="documentNumber"
+                type="text"
+                value={formData.personalInfo?.documentNumber || ""}
+                onChange={(e) => handleInputChange("personalInfo", "documentNumber", e.target.value)}
+                className="mt-1"
+                placeholder="License/ID/Document Number"
+                data-testid="input-document-number"
+              />
+            </div>
           </div>
 
           {/* Date Fields */}
           <div className="space-y-3">
             <h4 className="text-sm font-semibold text-foreground">Important Dates</h4>
+            
+            <div>
+              <Label htmlFor="issueDate" className="text-sm font-medium text-foreground">Issue Date</Label>
+              <Input
+                id="issueDate"
+                type="date"
+                value={formData.dates?.issueDate || ""}
+                onChange={(e) => handleInputChange("dates", "issueDate", e.target.value)}
+                className="mt-1"
+                data-testid="input-issue-date"
+              />
+            </div>
+            
+            <div>
+              <Label htmlFor="expirationDate" className="text-sm font-medium text-foreground">Expiration Date</Label>
+              <Input
+                id="expirationDate"
+                type="date"
+                value={formData.dates?.expirationDate || ""}
+                onChange={(e) => handleInputChange("dates", "expirationDate", e.target.value)}
+                className="mt-1"
+                data-testid="input-expiration-date"
+              />
+            </div>
             
             <div>
               <Label htmlFor="startDate" className="text-sm font-medium text-foreground">Start Date</Label>
@@ -162,6 +234,37 @@ export function FieldEditor({ document, onUpdate }: FieldEditorProps) {
                 onChange={(e) => handleInputChange("dates", "endDate", e.target.value)}
                 className="mt-1"
                 data-testid="input-end-date"
+              />
+            </div>
+          </div>
+
+          {/* Document Information */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold text-foreground">Document Information</h4>
+            
+            <div>
+              <Label htmlFor="documentType" className="text-sm font-medium text-foreground">Document Type</Label>
+              <Input
+                id="documentType"
+                type="text"
+                value={formData.documentInfo?.documentType || ""}
+                onChange={(e) => handleInputChange("documentInfo", "documentType", e.target.value)}
+                className="mt-1"
+                placeholder="Driver's License, Passport, etc."
+                data-testid="input-document-type"
+              />
+            </div>
+            
+            <div>
+              <Label htmlFor="issuingAuthority" className="text-sm font-medium text-foreground">Issuing Authority</Label>
+              <Input
+                id="issuingAuthority"
+                type="text"
+                value={formData.documentInfo?.issuingAuthority || ""}
+                onChange={(e) => handleInputChange("documentInfo", "issuingAuthority", e.target.value)}
+                className="mt-1"
+                placeholder="State DMV, US Government, etc."
+                data-testid="input-issuing-authority"
               />
             </div>
           </div>

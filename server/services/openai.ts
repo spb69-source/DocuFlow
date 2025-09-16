@@ -30,11 +30,11 @@ export async function analyzeDocument(content: string): Promise<DocumentAnalysis
       messages: [
         {
           role: "system",
-          content: "You are a document analysis expert. Analyze the document content and extract key information including personal details, dates, and provide suggestions for improvements. Respond with JSON in this format: { 'summary': string, 'extractedFields': { 'personalInfo': { 'name': string, 'email': string, 'phone': string, 'address': string }, 'dates': { 'startDate': string, 'endDate': string } }, 'suggestions': string[], 'confidence': number }"
+          content: "You are a government document analysis expert specializing in official documents like driver's licenses, passports, government-issued IDs, SSN cards, birth certificates, state of origin documents, utility bills, paychecks, pay slips, and bank statements. Extract key information including personal details, document numbers, dates, and provide relevant suggestions. Respond with JSON in this format: { 'summary': string, 'extractedFields': { 'personalInfo': { 'name': string, 'email': string, 'phone': string, 'address': string, 'dateOfBirth': string, 'ssn': string, 'documentNumber': string }, 'dates': { 'issueDate': string, 'expirationDate': string, 'startDate': string, 'endDate': string }, 'documentType': string, 'issuingAuthority': string }, 'suggestions': string[], 'confidence': number }"
         },
         {
           role: "user",
-          content: `Analyze this document content:\n\n${content}`
+          content: `Analyze this government/official document content and identify the document type (driver's license, passport, government ID, SSN card, birth certificate, state of origin, utility bill, paycheck, pay slip, bank statement, etc.):\n\n${content}`
         }
       ],
       response_format: { type: "json_object" },
@@ -129,7 +129,7 @@ export async function analyzeImage(base64Image: string): Promise<string> {
           content: [
             {
               type: "text",
-              text: "Analyze this document image and extract all readable text content. Focus on structured information like forms, IDs, or documents."
+              text: "Analyze this government document image (driver's license, passport, government ID, SSN card, birth certificate, utility bill, paycheck, bank statement, etc.) and extract all readable text content. Focus on personal information, document numbers, dates, addresses, and other official details. Handle both printed and handwritten text."
             },
             {
               type: "image_url",

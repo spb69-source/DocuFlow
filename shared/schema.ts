@@ -37,10 +37,19 @@ export const fieldUpdateSchema = z.object({
     email: z.string().email().optional(),
     phone: z.string().optional(),
     address: z.string().optional(),
+    dateOfBirth: z.string().optional(),
+    ssn: z.string().optional(),
+    documentNumber: z.string().optional(),
   }).optional(),
   dates: z.object({
+    issueDate: z.string().optional(),
+    expirationDate: z.string().optional(),
     startDate: z.string().optional(),
     endDate: z.string().optional(),
+  }).optional(),
+  documentInfo: z.object({
+    documentType: z.string().optional(),
+    issuingAuthority: z.string().optional(),
   }).optional(),
   aiPrompt: z.string().optional(),
 });
